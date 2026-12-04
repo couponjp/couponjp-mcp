@@ -1,5 +1,6 @@
 """Start the server over stdio like an MCP client would, list the tools and call each one.
-Run: COUPONJP_DATA_DIR=.testdata python tests/smoke_test.py   (omit the variable to use the live couponjp.com files)"""
+Run: COUPONJP_DATA_DIR=.testdata python tests/smoke_test.py   (omit the variable to use the live couponjp.com files)
+     python tests/smoke_test.py --tools-only                        (no network: only check that the 5 tools are listed)"""
 import asyncio
 import json
 import os
@@ -7,6 +8,8 @@ import sys
 
 from mcp import ClientSession
 from mcp.client.stdio import StdioServerParameters, stdio_client
+
+EXPECTED_TOOLS = {"find_coupon_stores", "list_coupon_brands", "brand_coupon", "compare_shopping_cost", "tax_free_guide"}
 
 
 async def main() -> int:
@@ -17,7 +20,14 @@ async def main() -> int:
             info = getattr(init, "server_info", None) or getattr(init, "serverInfo")
             print("server:", info.name, "| instructions:", (init.instructions or "")[:60], "…")
             tools = await s.list_tools()
-            print("tools:", [t.name for t in tools.tools])
+            names = [t.name for t in tools.tools]
+            print("tools:", names)
+            missing = EXPECTED_TOOLS - set(names)
+            if missing:
+                print("MISSING TOOLS:", sorted(missing))
+                return 1
+            if "--tools-only" in sys.argv:
+                return 0
             calls = [("find_coupon_stores", {"place": "心斎橋", "language": "zh-TW", "limit": 2}),
                      ("find_coupon_stores", {"latitude": 35.6984, "longitude": 139.7731, "radius_km": 0.6, "limit": 2}),
                      ("list_coupon_brands", {"language": "th"}),

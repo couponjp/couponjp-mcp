@@ -1,0 +1,24 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/2025-12-11/server.schema.json",
+  "name": "io.github.couponjp/couponjp-mcp",
+  "title": "CouponJP",
+  "description": "Find stores in Japan where the free CouponJP tourist coupon works; compare costs after tax refunds",
+  "websiteUrl": "https://couponjp.com/",
+  "repository": {
+    "url": "https://github.com/couponjp/couponjp-mcp",
+    "source": "github"
+  },
+  "version": "0.1.2",
+  "packages": [
+    {
+      "registryType": "pypi",
+      "registryBaseUrl": "https://pypi.org",
+      "identifier": "couponjp-mcp",
+      "version": "0.1.2",
+      "runtimeHint": "uvx",
+      "transport": {
+        "type": "stdio"
+      }
+    }
+  ]
+}

@@ -1,5 +1,7 @@
 # CouponJP MCP server
 
+<!-- mcp-name: io.github.couponjp/couponjp-mcp -->
+
 Let AI assistants answer "where near here can I use a tourist coupon in Japan?"
 
 [CouponJP](https://couponjp.com/) is a free coupon site for foreign tourists shopping in Japan: Don Quijote, drugstores (Sugi, Tsuruha, Sundrug, Cosmos, Kokumin), electronics stores, department stores and duty-free shops, about 2,200 stores in all. There's no app, sign-up or coupon code: tourists show the coupon page on their phone at checkout, on top of tax-free shopping.
@@ -20,7 +22,7 @@ Every tool takes `language` (`en`, `zh-CN`, `zh-TW`, `ja`, `ko`, `th`, `vi`, `id
 
 ## Install
 
-Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/).
+Requires Python 3.10+ and [uv](https://docs.astral.sh/uv/). `uvx` downloads the [couponjp-mcp package from PyPI](https://pypi.org/project/couponjp-mcp/) and runs it.
 
 Claude Desktop (`claude_desktop_config.json`), Cursor, Windsurf and other MCP clients:
 
@@ -29,7 +31,7 @@ Claude Desktop (`claude_desktop_config.json`), Cursor, Windsurf and other MCP cl
   "mcpServers": {
     "couponjp": {
       "command": "uvx",
-      "args": ["--from", "git+https://github.com/couponjp/couponjp-mcp", "couponjp-mcp"]
+      "args": ["couponjp-mcp"]
     }
   }
 }
@@ -38,8 +40,12 @@ Claude Desktop (`claude_desktop_config.json`), Cursor, Windsurf and other MCP cl
 Claude Code:
 
 ```bash
-claude mcp add couponjp -- uvx --from git+https://github.com/couponjp/couponjp-mcp couponjp-mcp
+claude mcp add couponjp -- uvx couponjp-mcp
 ```
+
+Without uv: `pip install couponjp-mcp`, then use `couponjp-mcp` as the command.
+
+To run the latest code from GitHub instead of the PyPI release, replace `couponjp-mcp` in the commands above with `--from git+https://github.com/couponjp/couponjp-mcp couponjp-mcp`.
 
 ## Example
 

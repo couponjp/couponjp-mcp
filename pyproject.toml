@@ -1,23 +1,46 @@
 [project]
 name = "couponjp-mcp"
-version = "0.1.1"
+dynamic = ["version"]
 description = "MCP server: find stores in Japan where the free CouponJP tourist coupon works, compare costs after tax-free refund fees"
 readme = "README.md"
 license = "MIT"
+license-files = ["LICENSE"]
+authors = [{ name = "CouponJP", email = "info@couponjp.com" }]
 requires-python = ">=3.10"
-dependencies = ["mcp>=1.9", "certifi"]
-keywords = ["mcp", "japan", "travel", "coupon", "tax-free", "shopping"]
+dependencies = ["mcp>=1.30,<3", "certifi"]
+keywords = ["mcp", "model-context-protocol", "japan", "travel", "coupon", "tax-free", "shopping"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Natural Language :: English",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.10",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Scientific/Engineering :: Artificial Intelligence",
+    "Topic :: Office/Business",
+]
 
 [project.urls]
 Homepage = "https://couponjp.com/"
 Repository = "https://github.com/couponjp/couponjp-mcp"
+Issues = "https://github.com/couponjp/couponjp-mcp/issues"
 
 [project.scripts]
 couponjp-mcp = "couponjp_mcp.server:main"
 
 [build-system]
-requires = ["hatchling"]
+requires = ["hatchling>=1.27"]
 build-backend = "hatchling.build"
+
+[tool.hatch.version]
+path = "src/couponjp_mcp/__init__.py"
 
 [tool.hatch.build.targets.wheel]
 packages = ["src/couponjp_mcp"]
+
+[tool.hatch.build.targets.sdist]
+include = ["src/couponjp_mcp", "tests/smoke_test.py", "README.md", "LICENSE", "server.json"]
